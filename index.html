@@ -1120,6 +1120,80 @@ body.side-open { overflow: hidden; }
   .mp-tbox .rk-streak { width: 32px; height: 40px; }
   .mp-tbox .mp-stats { min-height: 40px; }
 }
+
+/* ========== Unified buttons & toggles (fonts are left as they were) ========== */
+:root { --btn-h: 42px; --btn-r: 10px; --btn-bg: #22222a; --btn-line: #32323c; --btn-light: #e4e4ea; --btn-ink: #131318;
+  --lip: inset 0 1px 0 rgba(255,255,255,0.07), 0 2px 0 rgba(0,0,0,0.45);
+  --lip-light: inset 0 -2px 0 rgba(0,0,0,0.16), 0 2px 0 rgba(0,0,0,0.45); }
+
+/* neutral */
+.info-btn, .search-btn, .hero-btn-secondary, .toggle-btn, .menu-btn, .acc-go.ghost, .q-btn.grey, .acc-copy button, .mt-form button, .asg-add button, .acc-req button.grey, .srv-copy, .tt-i, .tt-back, .modal-close, .acc-x, .side-close, .kit-pop .kit-close {
+  background: var(--btn-bg); color: #e6e6ee; border: 1px solid var(--btn-line); border-radius: var(--btn-r); box-shadow: var(--lip); box-sizing: border-box; }
+/* primary */
+.hero-btn-primary, .acc-go, .q-btn, .van-rulebook { background: var(--btn-light); color: var(--btn-ink); border: 1px solid transparent; border-radius: var(--btn-r); box-shadow: var(--lip-light); box-sizing: border-box; }
+.acc-go.ghost, .q-btn.grey { background: var(--btn-bg); color: #e6e6ee; border-color: var(--btn-line); box-shadow: var(--lip); }
+/* confirm / danger */
+.acc-req button, .mt-btns button { background: #2e7d32; color: #fff; border: 1px solid transparent; border-radius: 8px; box-shadow: var(--lip); min-height: 32px; }
+.acc-req button.grey { background: var(--btn-bg); border-color: var(--btn-line); }
+.acc-req button.bad, .mt-btns button.bad { background: #8e2b2b; }
+
+/* one height for header and page actions */
+.info-btn, .search-btn, .hero-btn, .discord-btn, .top-bar-right .search-btn, .top-bar-right .discord-btn, #accBtn { min-height: var(--btn-h); border-radius: var(--btn-r); box-sizing: border-box; justify-content: center; }
+.menu-btn { width: var(--btn-h); height: var(--btn-h); }
+.discord-btn { box-shadow: var(--lip-light); }
+#accBtn.logged { justify-content: flex-start; }
+#accBtn.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: none; }
+
+/* small controls */
+.q-btn { min-height: 34px; }
+.acc-go { min-height: 44px; }
+.acc-copy button, .mt-form button, .asg-add button { border-radius: 8px; min-height: 32px; }
+.srv-copy, .tt-i { border-radius: 7px; }
+.tt-back { padding: 6px 12px; }
+.modal-close, .acc-x, .side-close, .kit-pop .kit-close { width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.acc-x, .side-close { font-size: 22px; }
+.kit-pop .kit-close { font-size: 22px; }
+
+/* same hover, press, focus and disabled behaviour everywhere */
+.info-btn, .search-btn, .hero-btn, .discord-btn, .toggle-btn, .menu-btn, .acc-go, .q-btn, .van-rulebook, .acc-req button, .mt-btns button, .mt-form button, .acc-copy button, .asg-add button, .srv-copy, .tt-i, .tt-back, .modal-close, .acc-x, .side-close, .kit-close, .rs-opt, .rkq-btn, .ranked-btn {
+  transition: background-color .15s, border-color .15s, color .15s, filter .15s, transform .08s, box-shadow .08s; }
+:is(.info-btn, .hero-btn, .discord-btn, .toggle-btn, .menu-btn, .acc-go, .q-btn, .van-rulebook, .acc-copy button, .mt-form button, .mt-btns button, .acc-req button, .asg-add button, .srv-copy, .tt-i, .tt-back, .modal-close, .acc-x, .side-close, .kit-close, .rs-opt):hover:not(:disabled) { filter: brightness(1.18); transform: none; }
+:is(.hero-btn-primary, .acc-go:not(.ghost), .q-btn:not(.grey), .van-rulebook):hover:not(:disabled) { background-color: #fff; filter: none; }
+.search-btn:hover { transform: none; border-color: #4a4a56; }
+:is(.info-btn, .search-btn, .hero-btn, .discord-btn, .toggle-btn, .menu-btn, .acc-go, .q-btn, .van-rulebook, .acc-copy button, .mt-form button, .mt-btns button, .acc-req button, .asg-add button, .srv-copy, .modal-close, .side-close, .rs-opt, .rkq-btn, .ranked-btn):active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+:is(button, a, [role="button"], .info-btn, .search-btn):focus-visible { outline: 2px solid #9aa0e8; outline-offset: 2px; }
+:is(.acc-go, .q-btn, .rs-opt):disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.rkq-btn { border-radius: var(--btn-r); min-height: var(--btn-h); }
+.rkq-btn:not(:disabled):not(.locked) { box-shadow: var(--lip-light); }
+.ranked-btn { border-radius: 12px; }
+
+/* segmented toggles: one sunken track, selected item is raised and light */
+.tooltip-tabs, .tm-tabs, .rs-seg { gap: 4px; padding: 4px; background: #0b0b0e; border: 1px solid var(--btn-line); border-radius: 13px; }
+.tm-tabs { display: inline-flex; }
+.tooltip-tab, .tm-tab, .rs-seg button, .rs-gm { background: transparent; color: #9a9aa6; border: 1px solid transparent; border-radius: 9px; cursor: pointer; transition: background-color .15s, color .15s; }
+.tooltip-tab:hover, .tm-tab:hover, .rs-seg button:hover, .rs-gm:hover { background: var(--btn-bg); color: #fff; }
+.tooltip-tab.active, .tm-tab.active, .rs-seg button.on, .rs-gm.on { background: var(--btn-light); color: var(--btn-ink); border-color: transparent; box-shadow: var(--lip-light); }
+.rs-opt { border-radius: var(--btn-r); box-shadow: var(--lip); }
+.rs-opt.on { box-shadow: var(--lip-light); }
+
+/* on/off switch */
+.retired-toggle .rt-track { width: 44px; height: 24px; background: #0b0b0e; box-shadow: inset 0 0 0 1px var(--btn-line); }
+.retired-toggle .rt-thumb { top: 3px; left: 3px; width: 18px; height: 18px; }
+.retired-toggle input:checked + .rt-track { background: var(--btn-light); }
+.retired-toggle input:checked + .rt-track .rt-thumb { transform: translateX(20px); background: var(--btn-ink); }
+
+@media (max-width: 700px) { :root { --btn-h: 38px; } #accBtn, #accBtn.logged { min-height: var(--btn-h); } }
+
+/* ========== Desktop: drag the top tabs, no scrollbar ========== */
+@media (hover: hover) and (pointer: fine) {
+  .tab-bar { scrollbar-width: none; user-select: none; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-bar.can-drag, .tab-bar.can-drag .tab-button { cursor: grab; }
+  .tab-bar.dragging, .tab-bar.dragging .tab-button { cursor: grabbing; }
+  .tab-bar.more-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+  .tab-bar.more-right { -webkit-mask-image: linear-gradient(270deg, transparent, #000 48px); mask-image: linear-gradient(270deg, transparent, #000 48px); }
+  .tab-bar.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+}
 </style>
 </head>
 <body>
@@ -1445,6 +1519,7 @@ function handleRoute() {
 window.addEventListener('popstate', handleRoute);
 
 function renderTabBar() {
+  const keepScroll = tabBar.scrollLeft;
   tabBar.innerHTML = "";
   if (currentBoard === 'Ranked') { tabBar.innerHTML = `<div class="ranked-title"><img src="${MACE_ICON_URL}" alt="">Ranked 2v2 Mace</div>`; return; }
   Object.values(LEADERBOARDS).forEach(board => {
@@ -1461,6 +1536,14 @@ function renderTabBar() {
     });
     tabBar.appendChild(el);
   });
+  // keep the drag position, but make sure the selected tab is in view
+  tabBar.scrollLeft = keepScroll;
+  const on = tabBar.querySelector('.tab-button.active');
+  if (on) {
+    const b = tabBar.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (r.left < b.left) tabBar.scrollLeft -= b.left - r.left + 48;
+    else if (r.right > b.right) tabBar.scrollLeft += r.right - b.right + 48;
+  }
 }
 
 // ---------- Rendering ----------
@@ -3980,5 +4063,46 @@ initAuth();
 </script>
 <div class="acc-overlay" id="accModal"><div class="acc-box"><button class="acc-x" id="accX" type="button" aria-label="Close">&times;</button><div id="accBody"></div></div></div>
 <div class="acc-toast-wrap" id="accToasts"></div>
+<script>
+(() => { // drag-to-scroll for the top tabs (mouse only; touch keeps native swiping)
+  const bar = document.getElementById('tabBar');
+  if (!bar) return;
+  let startX = 0, startScroll = 0, down = false, moved = false;
+  const update = () => {
+    const max = bar.scrollWidth - bar.clientWidth;
+    bar.classList.toggle('can-drag', max > 1);
+    bar.classList.toggle('more-left', max > 1 && bar.scrollLeft > 1);
+    bar.classList.toggle('more-right', max > 1 && bar.scrollLeft < max - 1);
+  };
+  bar.addEventListener('pointerdown', e => {
+    moved = false;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; startX = e.clientX; startScroll = bar.scrollLeft;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) < 5) return;
+    moved = true; bar.classList.add('dragging');
+    bar.scrollLeft = startScroll - dx;
+  });
+  const stop = () => { down = false; bar.classList.remove('dragging'); setTimeout(() => moved = false); };
+  window.addEventListener('pointerup', stop);
+  window.addEventListener('pointercancel', stop);
+  // a drag must not also select the tab under the cursor
+  bar.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+  bar.addEventListener('dragstart', e => e.preventDefault());
+  bar.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const before = bar.scrollLeft;
+    bar.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+    if (bar.scrollLeft !== before) e.preventDefault();
+  }, { passive: false });
+  bar.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(bar);
+  new MutationObserver(update).observe(bar, { childList: true });
+  update();
+})();
+</script>
 </body>
 </html>
