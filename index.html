@@ -12,7 +12,7 @@
 :root { --font-ui: 'Geist', system-ui, sans-serif; --font-mc: 'Minecraft', monospace; }
 button, input, select, textarea { font-family: var(--font-ui); }
 @font-face { font-family: 'Minecraft'; src: url('https://raw.githubusercontent.com/Toggelt/nexo-tiers/main/assets/26.2-Minecraft-Regular.otf') format('opentype'); font-weight: normal; font-style: normal; font-display: swap; }
-@font-face { font-family: var(--font-ui); src: url('https://raw.githubusercontent.com/Toggelt/nexo-tiers/main/assets/Fabric-Grotesk-Bold-BF6ae8b9e9d69a1.otf') format('opentype'); font-weight: normal; font-style: normal; font-display: swap; }
+@font-face { font-family: 'FabricGrotesk'; src: url('https://raw.githubusercontent.com/Toggelt/nexo-tiers/main/assets/Fabric-Grotesk-Bold-BF6ae8b9e9d69a1.otf') format('opentype'); font-weight: normal; font-style: normal; font-display: swap; }
 @font-face { font-family: 'MinecraftBold'; src: url('https://raw.githubusercontent.com/Toggelt/nexo-tiers/main/assets/3%20Minecraft-Bold.otf') format('opentype'); font-weight: normal; font-style: normal; font-display: swap; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,8 +94,8 @@ body { font-family: var(--font-ui); background: #0b0b0e; color: #fff; padding-to
 .mini-tier-circle img { width: 24px; height: 24px; }
 .mini-tier-label { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: #1a1a22; border: 1px solid #454b54; color: #8b8b96; letter-spacing: 0.3px; text-align: center; width: 40px; }
 .global-mini-tip { position: fixed; background: #0b0b0e; border: 1px solid #2c2c34; border-radius: 10px; padding: 8px 16px; font-size: 18px; font-weight: 700; display: none; z-index: 1000; pointer-events: none; transform: translate(-50%, -100%); text-align: center; line-height: 1.4; white-space: nowrap; width: max-content; }
-.global-mini-tip .tip-tier { font-family: var(--font-ui); font-size: 18px; font-weight: normal; display: block; color: #fff; }
-.global-mini-tip .tip-peak { font-family: var(--font-ui); font-size: 15px; font-weight: normal; display: block; margin-bottom: 2px; color: #fff; }
+.global-mini-tip .tip-tier { font-family: 'FabricGrotesk', Arial, sans-serif; font-size: 18px; font-weight: normal; display: block; color: #fff; }
+.global-mini-tip .tip-peak { font-family: 'FabricGrotesk', Arial, sans-serif; font-size: 15px; font-weight: normal; display: block; margin-bottom: 2px; color: #fff; }
 .global-mini-tip .tip-points { font-size: 13px; font-weight: 600; color: #8b8b96; margin-top: 4px; }
 
 .tier-columns { display: flex; flex-wrap: nowrap; gap: 5px; justify-content: flex-start; margin: 8px 20px; overflow-x: auto; padding-bottom: 8px; }
@@ -153,8 +153,8 @@ body { font-family: var(--font-ui); background: #0b0b0e; color: #fff; padding-to
 .tier-icon-circle img { width: 32px; height: 32px; }
 .tier-icon-label { font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
 .tier-elo-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #0b0b0e; border: 1px solid #2c2c34; border-radius: 10px; padding: 5px 12px; font-size: 18px; font-weight: 700; white-space: nowrap; display: none; z-index: 10; box-shadow: 0 6px 14px rgba(0,0,0,0.5); pointer-events: none; text-align: center; line-height: 1.4; }
-.tier-elo-tip .tip-tier { font-family: var(--font-ui); font-size: 18px; font-weight: normal; display: block; color: #fff; }
-.tier-elo-tip .tip-peak { font-family: var(--font-ui); font-size: 15px; font-weight: normal; display: block; margin-bottom: 2px; color: #fff; }
+.tier-elo-tip .tip-tier { font-family: 'FabricGrotesk', Arial, sans-serif; font-size: 18px; font-weight: normal; display: block; color: #fff; }
+.tier-elo-tip .tip-peak { font-family: 'FabricGrotesk', Arial, sans-serif; font-size: 15px; font-weight: normal; display: block; margin-bottom: 2px; color: #fff; }
 .tier-elo-tip .tip-points { font-size: 13px; font-weight: 600; color: #8b8b96; margin-top: 4px; }
 .tier-icon-wrap:hover .tier-elo-tip { display: block; }
 
@@ -1194,6 +1194,23 @@ body.side-open { overflow: hidden; }
   .tab-bar.more-right { -webkit-mask-image: linear-gradient(270deg, transparent, #000 48px); mask-image: linear-gradient(270deg, transparent, #000 48px); }
   .tab-bar.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
 }
+
+/* ---------- Player search: fixed size, stays on screen ---------- */
+img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
+#searchWrapper { width: 200px; flex-shrink: 0; }
+#searchWrapper .search-btn { width: 100%; }
+#searchWrapper.open .search-inline { flex: 1; width: 0; min-width: 0; }
+#searchPanel { box-sizing: border-box; left: 0; right: auto; width: 100%; min-width: 0; translate: var(--search-x, 0px) 0; }
+#searchResults { height: var(--search-h, 220px); max-height: none; }
+#searchResults > * { flex-shrink: 0; }
+#searchResults img { flex-shrink: 0; }
+#searchResults span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 700px) {
+  #searchWrapper { width: 42px; min-height: 38px; position: relative; }
+  #searchWrapper.open .search-btn { position: absolute; right: 0; top: 0; width: min(230px, calc(100vw - 24px)); z-index: 80; translate: var(--search-x, 0px) 0; }
+  #searchPanel { left: auto; right: 0; width: min(230px, calc(100vw - 24px)); }
+  #searchInput { font-size: 16px; } /* smaller text makes iPhones zoom in on focus */
+}
 </style>
 </head>
 <body>
@@ -1367,7 +1384,7 @@ const imgStyle = b => b.key === "Overall" ? "image-rendering:auto;border-radius:
 
 const GH_RAW = "https://raw.githubusercontent.com/Toggelt/nexo-tiers/main/assets/";
 const MACE_ICON_URL = GH_RAW + "Invicon_Mace.png";
-const UHC_ICON_URL = GH_RAW + "ItemSprite_golden-apple.png";
+const UHC_ICON_URL = GH_RAW + "Ore_UI_-__Hardcore_Heart_.png";
 const SMP_ICON_URL = GH_RAW + "Invicon_Ender_Pearl.png";
 const MACE_KIT_IMG_URL = GH_RAW + "mace_kit.png";
 const UHC_KIT_IMG_URL = GH_RAW + "uhc_kit.png";
@@ -2848,7 +2865,20 @@ const searchPanel = document.getElementById("searchPanel");
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
 const searchWrapper = document.getElementById("searchWrapper");
-function openSearch() { searchWrapper.classList.add("open"); searchPanel.classList.add("active"); searchInput.value = ""; renderSearchResults(""); setTimeout(() => searchInput.focus(), 30); }
+// Nudges the open search back inside the screen and limits the list to the space below it
+function fitSearch() {
+  if (!searchWrapper.classList.contains("open")) return;
+  searchWrapper.style.setProperty("--search-x", "0px");
+  const r = searchPanel.getBoundingClientRect(), pad = 12, vw = document.documentElement.clientWidth;
+  const dx = r.left < pad ? pad - r.left : r.right > vw - pad ? vw - pad - r.right : 0;
+  searchWrapper.style.setProperty("--search-x", dx + "px");
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const top = searchResults.getBoundingClientRect().top;
+  searchWrapper.style.setProperty("--search-h", Math.max(90, Math.min(220, vh - top - 24)) + "px");
+}
+window.addEventListener("resize", fitSearch);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", fitSearch);
+function openSearch() { searchWrapper.classList.add("open"); searchPanel.classList.add("active"); searchInput.value = ""; renderSearchResults(""); fitSearch(); setTimeout(() => searchInput.focus(), 30); }
 function closeSearch() { searchWrapper.classList.remove("open"); searchPanel.classList.remove("active"); searchInput.blur(); }
 searchBtn.addEventListener("click", (e) => { e.stopPropagation(); if (!searchWrapper.classList.contains("open")) openSearch(); });
 searchInput.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSearch(); });
