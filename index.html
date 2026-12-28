@@ -1211,6 +1211,37 @@ img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
   #searchPanel { left: auto; right: 0; width: min(230px, calc(100vw - 24px)); }
   #searchInput { font-size: 16px; } /* smaller text makes iPhones zoom in on focus */
 }
+
+/* ---------- Event ---------- */
+#eventView { padding: 0 20px 24px; font-family: var(--font-ui); }
+#eventView .gm-title { margin: 24px 0 16px; }
+.ev-h { margin: 28px 0 8px; font-size: 18px; }
+.ev-note { color: #8b8b96; font-size: 13px; margin: 0 0 10px; }
+.ev-grid, .ev-prizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.ev-groups { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.ev-card { background: #1c1c22; border: 1px solid #2c2c34; border-radius: 10px; padding: 12px; min-width: 0; }
+.ev-prize { display: flex; flex-direction: column; gap: 4px; align-items: center; } .ev-prize b { font-size: 24px; color: #E8BA3A; }
+.ev-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; } .ev-row > :is(input, .ev-name) { flex: 1; }
+.ev-grid > .ev-row { margin: 0; }
+.ev-matches { margin-top: 12px; }
+.ev-match { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; padding: 7px 8px; margin-bottom: 6px; background: #131318; border-radius: 8px; font-size: 13px; }
+.ev-match > :last-child { text-align: right; }
+.ev-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ev-win { color: #5fd47a; font-weight: 700; }
+.ev-in, .ev-match select { min-width: 0; background: #131318; color: #fff; border: 1px solid #2c2c34; border-radius: 6px; padding: 6px 8px; font: inherit; }
+.ev-bracket { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+.ev-round { flex: 0 0 250px; display: flex; flex-direction: column; justify-content: space-around; }
+.ev-admin { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.ev-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ev-link:hover { text-decoration: underline; }
+.ev-score { background: #2c2c34; color: #fff; border: 0; border-radius: 6px; padding: 4px 9px; font: inherit; font-weight: 700; cursor: pointer; }
+.ev-loss { color: #ff6b6b; }
+.ev-modal { display: none; position: fixed; inset: 0; z-index: 950; background: rgba(0,0,0,0.7); padding: 12px; align-items: center; justify-content: center; font-family: var(--font-ui); } .ev-modal.open { display: flex; }
+.ev-box { position: relative; width: 520px; max-width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #1c1c22; border: 1px solid #2c2c34; border-radius: 12px; padding: 18px; color: #fff; }
+.ev-box > .modal-close { position: absolute; top: 10px; right: 10px; } .ev-box h3 { margin: 0 0 6px; padding-right: 40px; }
+.ev-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; } .ev-two label { display: block; margin-top: 8px; font-size: 12px; } .ev-two select { width: 100%; }
+.ev-num { width: 56px; } .ev-kit { text-align: center !important; } .ev-kit small { display: block; color: #8b8b96; }
+.ev-big { display: block; font-size: 26px; }
+.ev-line { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 4px 0; font-size: 13px; }
+.ev-box .ev-card { margin-bottom: 8px; } .ev-box .ev-two .ev-card { margin: 0; }
 </style>
 </head>
 <body>
@@ -1248,6 +1279,7 @@ img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
   <nav class="side-nav">
     <a class="side-item" href="#/home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
     <a class="side-item" href="#/overall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Tierlist</span></a>
+    <a class="side-item" href="#/event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11.500a6 6 0 0 1-12 0c0-2.500 1-4 2.500-5.500 0 2 1 3 2 3 0-3 0-6 1.500-9z"/></svg><span>Event</span></a>
     <a class="side-item" href="#/ranked"><img class="side-ico-img" id="sideMaceIco" alt=""><span>Ranked 2v2 Mace</span></a>
     <a class="side-item" href="https://discord.gg/BjBjqmRHAD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
   </nav>
@@ -1308,6 +1340,7 @@ img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
   </div>
   <div class="rk-queue" id="rkQueue" style="display:none"></div>
   <div id="list">Loading...</div>
+  <div id="eventView" style="display:none"></div>
   <button id="toggleBtn" class="toggle-btn" style="display:none;">Show more</button>
 </div>
 
@@ -1506,7 +1539,7 @@ function parseRoute() {
   const p = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   let board = 'Home', profile = null;
   if (p[0] === 'player' && p[1]) profile = decodeURIComponent(p[1]);
-  else if (p[0]) { const seg = p[0].toLowerCase(); const k = Object.keys(LEADERBOARDS).find(k => k.toLowerCase() === seg); if (k) board = k; if (seg === 'ranked') board = 'Ranked'; }
+  else if (p[0]) { const seg = p[0].toLowerCase(); const k = Object.keys(LEADERBOARDS).find(k => k.toLowerCase() === seg); if (k) board = k; if (seg === 'ranked') board = 'Ranked'; if (seg === 'event') board = 'Event'; }
   const kit = board === 'Mace' && !profile && p[1] === 'kit';
   return { board, profile, kit };
 }
@@ -2103,6 +2136,12 @@ function applyView() {
     toggleBtn.style.display = 'none';
     infoTooltip.classList.remove('active');
   }
+  const ev = currentBoard === 'Event';
+  document.getElementById('eventView').style.display = ev ? 'block' : 'none';
+  if (ev) {
+    tabBar.style.display = topBarEl.style.display = list.style.display = overallHeaders.style.display = toggleBtn.style.display = 'none';
+    infoTooltip.classList.remove('active');
+  }
 }
 
 function renderHome() {
@@ -2186,6 +2225,7 @@ function openFromList(p) { currentProfileName = p.name; navigateTo(currentBoard,
 
 function render() {
   applyView();
+  if (currentBoard === 'Event') { evLoad(); return; }
   if (currentBoard === 'Home') { renderHome(); return; }
   if (currentBoard === 'Ranked') { renderInfoTooltip(); renderRanked(); return; }
   const isOverall = currentBoard === "Overall";
@@ -2990,6 +3030,245 @@ async function loadPlayersAndRender(force = true) {
 }
 
 toggleBtn.addEventListener("click", () => { visibleCount += PAGE_SIZE; render(); });
+
+// ---------- Event ----------
+const EV_DEADLINE = new Date('2027-01-01T00:00:00+01:00');
+const EV_KITS = { Sword: 5, UHC: 3, DiaSMP: 3, Mace: 3, CPvP: 3 };   // first to
+const EV_PAIRS = [[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+const EV_SEEDS = [1,16,8,9,4,13,5,12,2,15,7,10,3,14,6,11];
+const evView = document.getElementById('eventView');
+let evData = {}, evSnap = null, evAdmin = false, evReady = false, evLoginOpen = false, evChain = Promise.resolve(), evPending = 0;
+
+function evTopFrom(rows) {
+  if (!rows) return getOverallSorted().slice(0, 8).map(p => p.name);
+  const keep = allPlayers;
+  allPlayers = rows.filter(r => r.player).map(mapPlayer); recomputePlus();
+  const names = getOverallSorted().slice(0, 8).map(p => p.name);
+  allPlayers = keep;
+  return names;
+}
+async function evLoad() {
+  if (evPending) return;
+  try {
+    const [row] = await rkFetch('event_state?select=data,snapshot&id=eq.1');
+    if (evPending) return;
+    evData = row.data || {}; evSnap = row.snapshot; evReady = true;
+  } catch (e) { evReady = false; }
+  evAdmin = false;
+  if (sb && evReady) {
+    const { data: s } = await sb.auth.getSession();
+    if (s.session) { const { data } = await sb.from('event_admins').select('user_id').eq('user_id', s.session.user.id); evAdmin = !!data?.length; }
+  }
+  if (currentBoard === 'Event' && !(evView.contains(document.activeElement) && document.activeElement.matches('input,select'))) evRender();
+}
+function evSave() {
+  const data = JSON.parse(JSON.stringify(evData));
+  evPending++;
+  evChain = evChain.then(async () => {
+    const { data: ok, error } = await sb.from('event_state').update({ data }).eq('id', 1).select('id');
+    if (error || !ok?.length) throw 0;
+  }).catch(() => accToast('Not saved. Check your connection and organiser login.')).finally(() => evPending--);
+  setTimeout(() => { const k = document.activeElement?.dataset?.k; evRender(); if (k) evView.querySelector(`[data-k="${k}"]`)?.focus(); });
+}
+// a series only counts while the same two players are still in that match
+let evList = [], evOpen = null;
+const evData3 = (key, a, b) => { const d = evData.series?.[key]; return d && d.a === a && d.b === b ? d : null; };
+// kit order: A's pick, B's pick, then the one kit nobody picked or banned
+function evKits(d) {
+  const used = [d?.pa, d?.pb, d?.ba, d?.bb];
+  const left = Object.keys(EV_KITS).filter(k => !used.includes(k));
+  return [d?.pa || '', d?.pb || '', used.every(Boolean) && left.length === 1 ? left[0] : ''];
+}
+function evTally(d) {
+  const t = { w: [0, 0], r: [0, 0], n: 0 };
+  (d?.s || []).forEach(x => { if (!x) return; t.n++; t.w[x[0] > x[1] ? 0 : 1]++; t.r[0] += x[0]; t.r[1] += x[1]; });
+  return t;
+}
+const evNameBtn = (n, cls = '') => n ? `<button type="button" class="ev-name ev-link ${cls}" data-player="${rkEsc(n)}">${rkEsc(n)}</button>` : '<span class="ev-name">TBD</span>';
+function evMatch(key, a, b, stage) {
+  const d = a && b ? evData3(key, a, b) : null, t = evTally(d);
+  const group = key[0] === 'g';
+  const win = !group && Math.max(...t.w) >= 2 ? (t.w[0] > t.w[1] ? a : b) : '';
+  if (a && b) evList.push({ key, a, b, stage, d, t });
+  const mid = a && b && (d || evAdmin) ? `<button type="button" class="ev-score" data-series="${key}">${t.n ? t.w.join('-') : d ? 'Picks' : 'Enter'}</button>` : '<b>vs</b>';
+  return { a, b, t, win, lose: win ? (win === a ? b : a) : '', html: `<div class="ev-match">${evNameBtn(a, win && win === a ? 'ev-win' : '')}${mid}${evNameBtn(b, win && win === b ? 'ev-win' : '')}</div>` };
+}
+function evSlot(kind, i, val, ph) {
+  return evAdmin ? `<input class="ev-in" data-k="${kind}-${i}" list="evNames" value="${rkEsc(val || '')}" placeholder="${ph}" autocomplete="off">`
+    : val ? evNameBtn(val) : `<span class="ev-name">${ph}</span>`;
+}
+function evRender() {
+  const locked = !!(evData.top8 || evSnap);
+  const top = evData.top8 || evTopFrom(evSnap);
+  const players = evData.groups || [];
+  let played = 0;
+  evList = [];
+  const stats = [], groups = ['A','B','C','D'].map((g, gi) => {
+    const names = [0,1,2,3].map(i => players[gi * 4 + i] || '');
+    const st = names.map(n => ({ n, pts: 0, diff: 0, rounds: 0 }));
+    const matches = EV_PAIRS.map(([x, y], mi) => {
+      const m = evMatch(`g${gi}m${mi}`, names[x], names[y], `Group ${g}`);
+      if (m.t.n === 3) played++;
+      [x, y].forEach((p, side) => { st[p].pts += m.t.w[side]; st[p].diff += m.t.r[side] - m.t.r[1 - side]; st[p].rounds += m.t.r[side]; });
+      return m.html;
+    }).join('');
+    stats.push(...st.filter(s => s.n));
+    return `<div class="ev-card"><h3>Group ${g}</h3>${st.map((s, i) => `<div class="ev-row">${evSlot('g', gi * 4 + i, s.n, 'Open spot')}<b>${s.pts} pts</b></div>`).join('')}<div class="ev-matches">${matches}</div></div>`;
+  }).join('');
+  const cmp = (a, b) => b.pts - a.pts || b.diff - a.diff || b.rounds - a.rounds;
+  stats.sort(cmp);
+  const done = played === 24;
+  const tie = done && stats[8] && cmp(stats[7], stats[8]) === 0;
+  const qual = evData.qualified || (done && !tie ? stats.slice(0, 8).map(s => s.n) : []);
+
+  const field = EV_SEEDS.map(s => s <= 8 ? (locked ? top[s - 1] || '' : '') : qual[s - 9] || '');
+  const column = (title, id, pairs) => {
+    const ms = pairs.map(([a, b], i) => evMatch(`${id}-${i}`, a || '', b || '', title));
+    return { ms, win: ms.map(m => m.win), lose: ms.map(m => m.lose), html: `<div class="ev-round"><h3>${title}</h3>${ms.map(m => m.html).join('')}</div>` };
+  };
+  const two = x => Array.from({ length: x.length / 2 }, (_, i) => [x[2 * i], x[2 * i + 1]]);
+  const vs = (x, y) => x.map((p, i) => [p, y[i]]);
+  const w1 = column('Winners round 1', 'w1', two(field)), w2 = column('Winners quarterfinals', 'w2', two(w1.win));
+  const w3 = column('Winners semifinals', 'w3', two(w2.win)), wf = column('Winners final', 'wf', two(w3.win));
+  const l1 = column('Losers round 1', 'l1', two(w1.lose)), l2 = column('Losers round 2', 'l2', vs(l1.win, [...w2.lose].reverse()));
+  const l3 = column('Losers round 3', 'l3', two(l2.win)), l4 = column('Losers round 4', 'l4', vs(l3.win, [...w3.lose].reverse()));
+  const l5 = column('Losers semifinal', 'l5', two(l4.win)), lf = column('Losers final', 'lf', vs(l5.win, wf.lose));
+  const gf = column('Grand final', 'gf', [[wf.win[0], lf.win[0]]]);
+  let champ = gf.win[0], second = gf.lose[0], reset = null;
+  if (champ && champ === lf.win[0]) {   // the losers bracket player won, so both now have one loss
+    reset = column('Grand final reset', 'gr', [[wf.win[0], lf.win[0]]]);
+    champ = reset.win[0]; second = reset.lose[0];
+  }
+  const third = lf.lose[0];
+  const bracket = cols => `<div class="ev-bracket">${cols.map(c => c.html).join('')}</div>`;
+  const prize = (place, money, n) => `<div class="ev-card ev-prize"><span>${place}</span><b>${money}€</b><span class="ev-name">${n ? rkEsc(n) : 'TBD'}</span></div>`;
+
+  evView.innerHTML = `
+    <h2 class="gm-title">Event</h2>
+    ${evReady ? '' : '<p class="ev-note">Event results are not available yet.</p>'}
+    <div class="ev-prizes">${prize('1st place', 25, champ)}${prize('2nd place', 15, second)}${prize('3rd place', 10, third)}</div>
+    <h3 class="ev-h">Top 8 from the tierlist</h3>
+    <p class="ev-note">${locked ? 'Locked standings as of 31.12.2026 23:59.' : Date.now() < EV_DEADLINE ? 'Current standings. They lock on 31.12.2026 at 23:59.' : 'Waiting for the organiser to lock the standings.'}</p>
+    <div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => `<div class="ev-card ev-row"><b>${i + 1}.</b>${locked ? evSlot('t', i, top[i], 'TBD') : evNameBtn(top[i])}</div>`).join('')}</div>
+    ${evAdmin && !locked && Date.now() >= EV_DEADLINE ? '<button class="info-btn" data-act="lock">Lock the current top 8</button>' : ''}
+    <h3 class="ev-h">Open qualifier</h3>
+    <p class="ev-note">Everyone plays each group opponent in 3 kits and gets 1 point per kit won. The 8 players with the most points across all groups qualify.</p>
+    <div class="ev-grid ev-groups">${groups}</div>
+    ${tie ? '<p class="ev-note">There is a tie for 8th place. The organiser decides who qualifies.</p>' : ''}
+    ${evAdmin && done ? `<p class="ev-note">Qualified (edit to settle a tie):</p><div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => evSlot('q', i, qual[i] || stats[i]?.n, 'TBD')).join('')}</div>${tie && !evData.qualified ? '<button class="info-btn" data-act="qual">Confirm these 8</button>' : ''}` : ''}
+    <h3 class="ev-h">Main tournament</h3>
+    <p class="ev-note">Double elimination. Each match is won by taking 2 of the 3 kits.</p>
+    ${bracket([w1, w2, w3, wf])}
+    <h3 class="ev-h">Losers bracket</h3>
+    ${bracket([l1, l2, l3, l4, l5, lf])}
+    <h3 class="ev-h">Grand final</h3>
+    ${bracket(reset ? [gf, reset] : [gf])}
+    <datalist id="evNames">${allPlayers.map(p => `<option value="${rkEsc(p.name)}">`).join('')}</datalist>
+    <div class="ev-admin">${evAdmin ? '<button class="info-btn" data-act="out">Log out</button>'
+      : evLoginOpen ? '<input class="ev-in" id="evUser" placeholder="Email"><input class="ev-in" id="evPass" type="password" placeholder="Password"><button class="info-btn" data-act="login">Log in</button>'
+      : '<button class="info-btn" data-act="open">Organiser login</button>'}</div>`;
+}
+evView.addEventListener('change', e => {
+  const t = e.target, k = t.dataset.k;
+  if (!k || !evAdmin) return;
+  {
+    const [kind, i] = k.split('-'), v = t.value.trim();
+    const top = evData.top8 || evTopFrom(evSnap);
+    const arr = kind === 'g' ? (evData.groups ||= Array(16).fill('')) : kind === 't' ? (evData.top8 = [...top])
+      : (evData.qualified ||= [...evView.querySelectorAll('[data-k^="q-"]')].map(x => x.defaultValue));
+    const others = [...arr.filter((_, j) => j !== +i), ...(kind === 't' ? evData.groups || [] : kind === 'g' ? top : [])];
+    if (v && others.some(n => n?.toLowerCase() === v.toLowerCase())) { accToast(v + ' already has a spot.'); t.value = arr[i] || ''; return; }
+    arr[i] = v;
+    if (kind === 'g') delete evData.qualified;
+  }
+  evSave();
+});
+const evModal = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ev-modal' }));
+const evClose = () => { evOpen = null; evModal.classList.remove('open'); };
+function evShow(html) {
+  evModal.innerHTML = `<div class="ev-box" role="dialog" aria-modal="true"><button type="button" class="modal-close" data-act="close" aria-label="Close">&times;</button>${html}</div>`;
+  evModal.classList.add('open');
+}
+function evSeries(key) {
+  const m = evList.find(x => x.key === key);
+  if (!m) return;
+  evOpen = m;
+  const d = m.d || {}, kits = evKits(d), who = [m.a, m.b].map(rkEsc);
+  const sel = (id, label) => `<label>${label}<select class="ev-in" id="ev_${id}"><option value="">Choose</option>${Object.keys(EV_KITS).map(k => `<option${d[id] === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label>`;
+  const num = (i, side) => `<input class="ev-in ev-num" id="ev_s${i}${side}" type="number" inputmode="numeric" min="0" max="5" value="${d.s?.[i]?.[side] ?? ''}" aria-label="${who[side]} rounds">`;
+  const rows = kits.map((k, i) => `<div class="ev-match"><span>${evAdmin ? num(i, 0) : `<b>${d.s?.[i]?.[0] ?? ''}</b>`}</span><span class="ev-kit">${k || 'Kit ' + (i + 1)}${k ? ` (ft${EV_KITS[k]})` : ''}<small>${i < 2 ? who[i] + '’s pick' : 'Leftover'}</small></span><span>${evAdmin ? num(i, 1) : `<b>${d.s?.[i]?.[1] ?? ''}</b>`}</span></div>`).join('');
+  evShow(`<h3>${who[0]} vs ${who[1]}</h3><p class="ev-note">${m.stage}</p>
+    <div class="ev-two">${[0, 1].map(i => { const p = i ? 'pb' : 'pa', b = i ? 'bb' : 'ba'; return `<div><b>${who[i]}</b>${evAdmin ? sel(p, 'Picks') + sel(b, 'Bans') : `<p>Picked ${d[p] || '?'}<br>Banned ${d[b] || '?'}</p>`}</div>`; }).join('')}</div>
+    ${rows}${evAdmin ? '<p class="ev-note" id="evErr">Set picks and bans, then enter rounds. Unplayed kits stay empty.</p><button type="button" class="info-btn" data-act="save">Save match</button>' : ''}`);
+}
+function evRead() {
+  const v = id => document.getElementById('ev_' + id).value;
+  return { a: evOpen.a, b: evOpen.b, pa: v('pa'), ba: v('ba'), pb: v('pb'), bb: v('bb'), s: [0, 1, 2].map(i => v(`s${i}0`) === '' && v(`s${i}1`) === '' ? null : [v(`s${i}0`), v(`s${i}1`)].map(x => x === '' ? -1 : +x)) };
+}
+function evStore() {
+  const d = evRead(), kits = evKits(d), used = [d.pa, d.ba, d.pb, d.bb].filter(Boolean);
+  const fail = t => { document.getElementById('evErr').textContent = t; };
+  if (new Set(used).size !== used.length) return fail('Each pick and ban must be a different kit.');
+  for (let i = 0; i < 3; i++) {
+    const x = d.s[i], ft = EV_KITS[kits[i]];
+    if (!x) continue;
+    if (!kits[2]) return fail('Choose both picks and both bans first.');
+    if (!x.every(n => Number.isInteger(n) && n >= 0) || Math.max(...x) !== ft || x[0] === x[1]) return fail(`${kits[i]} is first to ${ft}: the winner needs exactly ${ft}, the loser fewer.`);
+  }
+  (evData.series ||= {})[evOpen.key] = d;
+  if (evOpen.key[0] === 'g') delete evData.qualified;
+  evClose(); evSave();
+}
+function evProfile(name) {
+  evOpen = null;
+  const mine = evList.filter(m => m.d && (m.a === name || m.b === name));
+  const kit = {}; let kw = 0, kl = 0, rw = 0, rl = 0;
+  const history = mine.map(m => {
+    const i = m.a === name ? 0 : 1, kits = evKits(m.d);
+    const lines = m.d.s.map((x, n) => {
+      if (!x) return '';
+      const k = (kit[kits[n]] ||= { w: 0, n: 0, rw: 0, rl: 0 }), won = x[i] > x[1 - i];
+      k.n++; k.rw += x[i]; k.rl += x[1 - i]; rw += x[i]; rl += x[1 - i];
+      if (won) { k.w++; kw++; } else kl++;
+      return `<div class="ev-line"><span>${kits[n]}</span><b class="${won ? 'ev-win' : 'ev-loss'}">${x[i]}-${x[1 - i]}</b></div>`;
+    }).join('');
+    const d = m.d, [p, b] = i ? [d.pb, d.bb] : [d.pa, d.ba], [op, ob] = i ? [d.pa, d.ba] : [d.pb, d.bb], opp = rkEsc(i ? m.a : m.b);
+    return `<div class="ev-card"><button type="button" class="ev-line ev-link" data-series="${m.key}"><b>vs ${opp}</b><b>${m.t.w[i]}-${m.t.w[1 - i]}</b></button><p class="ev-note">${m.stage}. Picked ${p || '?'}, banned ${b || '?'}. ${opp} picked ${op || '?'}, banned ${ob || '?'}.</p>${lines}</div>`;
+  }).reverse().join('');
+  const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '-';
+  const listed = allPlayers.some(p => p.name.toLowerCase() === name.toLowerCase());
+  evShow(`<h3>${rkEsc(name)}</h3>
+    <div class="ev-two"><div class="ev-card">Kit winrate<b class="ev-big">${pct(kw, kw + kl)}</b>${kw} won, ${kl} lost</div><div class="ev-card">Round record<b class="ev-big">${rw}-${rl}</b>${pct(rw, rw + rl)} of rounds won</div></div>
+    ${Object.keys(EV_KITS).map(k => { const x = kit[k]; return `<div class="ev-line"><span>${k}</span><span>${x ? `${pct(x.w, x.n)} (${x.w}-${x.n - x.w}), rounds ${x.rw}-${x.rl}` : 'Not played'}</span></div>`; }).join('')}
+    <h3 class="ev-h">Match history</h3>${history || '<p class="ev-note">No matches yet.</p>'}
+    ${listed ? `<button type="button" class="info-btn" data-act="tier" data-name="${rkEsc(name)}">View tierlist profile</button>` : ''}`);
+}
+async function evClick(e) {
+  const series = e.target.closest('[data-series]'), player = e.target.closest('[data-player]');
+  if (series) return evSeries(series.dataset.series);
+  if (player) return evProfile(player.dataset.player);
+  const el = e.target.closest('[data-act]'), act = el?.dataset.act;
+  if (e.target === evModal || act === 'close') return evClose();
+  if (act === 'save') return evStore();
+  if (act === 'tier') { evClose(); return openFromList(allPlayers.find(p => p.name.toLowerCase() === el.dataset.name.toLowerCase())); }
+  if (act === 'open') { if (!sb) return accToast('Login is unavailable right now.'); evLoginOpen = true; evRender(); }
+  if (act === 'lock') { evData.top8 = evTopFrom(null); evSave(); }
+  if (act === 'qual') { evData.qualified = [...evView.querySelectorAll('[data-k^="q-"]')].map(x => x.value); evSave(); }
+  if (act === 'out') { await sb.auth.signOut(); evAdmin = false; evRender(); }
+  if (act === 'login') {
+    const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('evUser').value.trim(), password: document.getElementById('evPass').value });
+    if (error) return accToast('Wrong email or password.');
+    document.activeElement.blur(); await evLoad();
+    if (!evAdmin) accToast('This account is not an organiser.');
+  }
+}
+evView.addEventListener('click', evClick);
+evModal.addEventListener('click', evClick);
+// pick/ban changes refresh the kit names while keeping what has been typed
+evModal.addEventListener('change', e => { if (e.target.tagName !== 'SELECT' || !evOpen) return; const id = e.target.id; evOpen.d = evRead(); evOpen.d.s = evOpen.d.s.map(x => x?.map(n => n < 0 ? '' : n)); const list0 = evList; evList = [evOpen]; evSeries(evOpen.key); evList = list0; document.getElementById(id).focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') evClose(); });
+window.addEventListener('popstate', evClose);
+window.addEventListener('hashchange', evClose);
 
 // ---------- Initial load ----------
 renderGamemodes();
@@ -4072,7 +4351,7 @@ initAuth();
   let st = null;
   document.addEventListener('mousedown', e => {
     if (e.button !== 0 || e.target.closest(SKIP)) return;
-    if (['Home', 'Overall', 'Ranked'].includes(currentBoard)) return;
+    if (['Home', 'Overall', 'Ranked', 'Event'].includes(currentBoard)) return;
     const cols = document.querySelector('.tier-columns');
     if (!cols) return;
     st = { x: e.clientX, y: e.clientY, left: cols ? cols.scrollLeft : 0, top: window.scrollY, cols, moved: false };
