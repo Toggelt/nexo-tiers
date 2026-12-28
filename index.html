@@ -1242,6 +1242,30 @@ img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
 .ev-big { display: block; font-size: 26px; }
 .ev-line { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 4px 0; font-size: 13px; }
 .ev-box .ev-card { margin-bottom: 8px; } .ev-box .ev-two .ev-card { margin: 0; }
+/* Event look: Minecraft font, never bold */
+#eventView, .ev-modal, #eventView :is(h2,h3,h4,b,button,input), .ev-modal :is(h3,b,button,input,select) { font-family: var(--font-mc); font-weight: normal; }
+.ev-tabs { display: flex; justify-content: center; gap: 8px; padding-top: 20px; }
+.ev-tab { background: #1c1c22; color: #8b8b96; border: 1px solid #2c2c34; border-radius: 8px; padding: 9px 18px; cursor: pointer; font-size: 15px; } .ev-tab.on { background: #ececf1; color: #131318; }
+.ev-head { width: 20px; height: 20px; flex: none; image-rendering: pixelated; } .ev-who .ev-head { width: 40px; height: 40px; } .ev-who { display: flex; align-items: center; gap: 10px; }
+.ev-name.ev-link, .ev-name.ev-empty { display: flex; align-items: center; gap: 8px; flex: 1; } .ev-link > span { overflow: hidden; text-overflow: ellipsis; } .ev-empty { color: #6c6c78; }
+.ev-box2 { border: 1px solid #3a3a45; border-radius: 4px; background: #131318; }
+.ev-slot { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 9px; box-sizing: border-box; font-size: 13px; }
+.ev-box2 .ev-slot + .ev-slot { border-top: 1px solid #2c2c34; } .ev-won b { color: #5fd47a; }
+.ev-grid > .ev-slot.ev-card { height: 42px; }
+.ev-matches .ev-box2 { margin-bottom: 8px; } .ev-matches .ev-score { display: block; width: 100%; border-radius: 0; font-size: 12px; }
+.ev-bracket { gap: 0; align-items: stretch; }
+.ev-round { flex: 0 0 236px; justify-content: flex-start; } .ev-round h4 { margin: 0 0 8px; text-align: center; color: #c9c9d1; font-size: 14px; }
+.ev-cells { flex: 1; display: flex; flex-direction: column; }
+.ev-cell { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 112px; padding: 0 16px; }
+.ev-bm { position: relative; } .ev-mhead { position: absolute; bottom: 100%; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; color: #8b8b96; font-size: 12px; padding-bottom: 3px; }
+.ev-mhead .ev-score { padding: 1px 6px; font-size: 11px; }
+.in .ev-cell::before, .merge .ev-cell::after, .straight .ev-cell::after { content: ""; position: absolute; top: calc(50% - 1px); width: 16px; border-top: 2px solid #fff; }
+.in .ev-cell::before { left: 0; } .straight .ev-cell::after { right: 0; }
+.merge .ev-cell::after { right: 0; width: 15px; height: 50%; border-right: 2px solid #fff; }
+.merge .ev-cell:nth-child(even)::after { top: auto; bottom: 50%; border-top: 0; border-bottom: 2px solid #fff; margin-bottom: -1px; }
+.ev-split { border-top: 1px solid #2c2c34; padding-top: 20px; }
+.ev-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1.5px solid #fff; border-radius: 50%; font-size: 11px; cursor: help; vertical-align: middle; }
+.ev-info:hover::after, .ev-info:focus::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: -40px; white-space: nowrap; background: #0b0b0e; border: 1px solid #2c2c34; border-radius: 6px; padding: 6px 9px; font-size: 12px; z-index: 5; }
 </style>
 </head>
 <body>
@@ -1279,7 +1303,7 @@ img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
   <nav class="side-nav">
     <a class="side-item" href="#/home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
     <a class="side-item" href="#/overall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Tierlist</span></a>
-    <a class="side-item" href="#/event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11.500a6 6 0 0 1-12 0c0-2.500 1-4 2.500-5.500 0 2 1 3 2 3 0-3 0-6 1.500-9z"/></svg><span>Event</span></a>
+    <a class="side-item" href="#/event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11.500a6 6 0 0 1-12 0c0-2.500 1-4 2.500-5.500 0 2 1 3 2 3 0-3 0-6 1.500-9z"/></svg><span>Events</span></a>
     <a class="side-item" href="#/ranked"><img class="side-ico-img" id="sideMaceIco" alt=""><span>Ranked 2v2 Mace</span></a>
     <a class="side-item" href="https://discord.gg/BjBjqmRHAD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span></a>
   </nav>
@@ -3084,18 +3108,26 @@ function evTally(d) {
   (d?.s || []).forEach(x => { if (!x) return; t.n++; t.w[x[0] > x[1] ? 0 : 1]++; t.r[0] += x[0]; t.r[1] += x[1]; });
   return t;
 }
-const evNameBtn = (n, cls = '') => n ? `<button type="button" class="ev-name ev-link ${cls}" data-player="${rkEsc(n)}">${rkEsc(n)}</button>` : '<span class="ev-name">TBD</span>';
-function evMatch(key, a, b, stage) {
-  const d = a && b ? evData3(key, a, b) : null, t = evTally(d);
+const evHead = (n, size = 32) => n ? `<img class="ev-head" src="${avatarUrl(n, size)}" width="${size}" height="${size}" alt="" onerror="this.style.visibility='hidden'">` : '<span class="ev-head"></span>';
+const evNameBtn = (n, cls = '') => n ? `<button type="button" class="ev-name ev-link ${cls}" data-player="${rkEsc(n)}">${evHead(n)}<span>${rkEsc(n)}</span></button>` : '<span class="ev-name ev-empty">Open spot</span>';
+let evTab = 'live';
+// a and b are slots: { n: player name or '', from: where the player comes from }
+function evMatch(key, a, b, stage, no) {
+  const d = a.n && b.n ? evData3(key, a.n, b.n) : null, t = evTally(d);
   const group = key[0] === 'g';
-  const win = !group && Math.max(...t.w) >= 2 ? (t.w[0] > t.w[1] ? a : b) : '';
-  if (a && b) evList.push({ key, a, b, stage, d, t });
-  const mid = a && b && (d || evAdmin) ? `<button type="button" class="ev-score" data-series="${key}">${t.n ? t.w.join('-') : d ? 'Picks' : 'Enter'}</button>` : '<b>vs</b>';
-  return { a, b, t, win, lose: win ? (win === a ? b : a) : '', html: `<div class="ev-match">${evNameBtn(a, win && win === a ? 'ev-win' : '')}${mid}${evNameBtn(b, win && win === b ? 'ev-win' : '')}</div>` };
+  const win = !group && Math.max(...t.w) >= 2 ? (t.w[0] > t.w[1] ? a.n : b.n) : '';
+  if (a.n && b.n) evList.push({ key, a: a.n, b: b.n, stage, d, t });
+  const open = a.n && b.n && (d || evAdmin);
+  const btn = label => open ? `<button type="button" class="ev-score" data-series="${key}">${label}</button>` : '';
+  const row = (p, i) => `<div class="ev-slot${win && win === p.n ? ' ev-won' : ''}">${p.n ? evNameBtn(p.n) : `<span class="ev-name ev-empty">${p.from}</span>`}<b>${t.n ? t.w[i] : ''}</b></div>`;
+  const html = group
+    ? `<div class="ev-box2">${[a, b].map(row).join('')}${btn(t.n ? 'View match' : evAdmin ? 'Enter result' : 'View picks')}</div>`
+    : `<div class="ev-bm"><div class="ev-mhead"><span>Match ${no}</span>${btn(t.n ? 'Details' : evAdmin ? 'Enter' : 'Picks')}</div><div class="ev-box2">${[a, b].map(row).join('')}</div></div>`;
+  return { t, win, lose: win ? (win === a.n ? b.n : a.n) : '', no, html };
 }
 function evSlot(kind, i, val, ph) {
-  return evAdmin ? `<input class="ev-in" data-k="${kind}-${i}" list="evNames" value="${rkEsc(val || '')}" placeholder="${ph}" autocomplete="off">`
-    : val ? evNameBtn(val) : `<span class="ev-name">${ph}</span>`;
+  return evAdmin ? `${evHead(val)}<input class="ev-in" data-k="${kind}-${i}" list="evNames" value="${rkEsc(val || '')}" placeholder="${ph}" autocomplete="off">`
+    : val ? evNameBtn(val) : `<span class="ev-name ev-empty">${ph}</span>`;
 }
 function evRender() {
   const locked = !!(evData.top8 || evSnap);
@@ -3107,7 +3139,7 @@ function evRender() {
     const names = [0,1,2,3].map(i => players[gi * 4 + i] || '');
     const st = names.map(n => ({ n, pts: 0, diff: 0, rounds: 0 }));
     const matches = EV_PAIRS.map(([x, y], mi) => {
-      const m = evMatch(`g${gi}m${mi}`, names[x], names[y], `Group ${g}`);
+      const m = evMatch(`g${gi}m${mi}`, { n: names[x], from: 'Open spot' }, { n: names[y], from: 'Open spot' }, `Group ${g}`);
       if (m.t.n === 3) played++;
       [x, y].forEach((p, side) => { st[p].pts += m.t.w[side]; st[p].diff += m.t.r[side] - m.t.r[1 - side]; st[p].rounds += m.t.r[side]; });
       return m.html;
@@ -3121,52 +3153,59 @@ function evRender() {
   const tie = done && stats[8] && cmp(stats[7], stats[8]) === 0;
   const qual = evData.qualified || (done && !tie ? stats.slice(0, 8).map(s => s.n) : []);
 
-  const field = EV_SEEDS.map(s => s <= 8 ? (locked ? top[s - 1] || '' : '') : qual[s - 9] || '');
-  const column = (title, id, pairs) => {
-    const ms = pairs.map(([a, b], i) => evMatch(`${id}-${i}`, a || '', b || '', title));
-    return { ms, win: ms.map(m => m.win), lose: ms.map(m => m.lose), html: `<div class="ev-round"><h3>${title}</h3>${ms.map(m => m.html).join('')}</div>` };
+  const field = EV_SEEDS.map(v => v <= 8 ? { n: top[v - 1] || '', from: `Tierlist #${v}` } : { n: qual[v - 9] || '', from: `Qualifier #${v - 8}` });
+  const column = (title, id, pairs, first) => {
+    const ms = pairs.map(([a, b], i) => evMatch(`${id}-${i}`, a, b, title, first + i));
+    return { title, ms, win: ms.map(m => ({ n: m.win, from: `Winner of match ${m.no}` })), lose: ms.map(m => ({ n: m.lose, from: `Loser of match ${m.no}` })) };
   };
   const two = x => Array.from({ length: x.length / 2 }, (_, i) => [x[2 * i], x[2 * i + 1]]);
   const vs = (x, y) => x.map((p, i) => [p, y[i]]);
-  const w1 = column('Winners round 1', 'w1', two(field)), w2 = column('Winners quarterfinals', 'w2', two(w1.win));
-  const w3 = column('Winners semifinals', 'w3', two(w2.win)), wf = column('Winners final', 'wf', two(w3.win));
-  const l1 = column('Losers round 1', 'l1', two(w1.lose)), l2 = column('Losers round 2', 'l2', vs(l1.win, [...w2.lose].reverse()));
-  const l3 = column('Losers round 3', 'l3', two(l2.win)), l4 = column('Losers round 4', 'l4', vs(l3.win, [...w3.lose].reverse()));
-  const l5 = column('Losers semifinal', 'l5', two(l4.win)), lf = column('Losers final', 'lf', vs(l5.win, wf.lose));
-  const gf = column('Grand final', 'gf', [[wf.win[0], lf.win[0]]]);
-  let champ = gf.win[0], second = gf.lose[0], reset = null;
-  if (champ && champ === lf.win[0]) {   // the losers bracket player won, so both now have one loss
-    reset = column('Grand final reset', 'gr', [[wf.win[0], lf.win[0]]]);
-    champ = reset.win[0]; second = reset.lose[0];
+  const w1 = column('Round 1', 'w1', two(field), 1), l1 = column('Lower round 1', 'l1', two(w1.lose), 9);
+  const w2 = column('Round 2', 'w2', two(w1.win), 13), l2 = column('Lower round 2', 'l2', vs(l1.win, [...w2.lose].reverse()), 17);
+  const w3 = column('Round 3', 'w3', two(w2.win), 21), l3 = column('Lower round 3', 'l3', two(l2.win), 23);
+  const l4 = column('Lower round 4', 'l4', vs(l3.win, [...w3.lose].reverse()), 25), wf = column('Upper final', 'wf', two(w3.win), 27);
+  const l5 = column('Lower round 5', 'l5', two(l4.win), 28), lf = column('Lower final', 'lf', vs(l5.win, wf.lose), 29);
+  const gf = column('Grand final', 'gf', [[wf.win[0], lf.win[0]]], 30);
+  let champ = gf.ms[0].win, second = gf.ms[0].lose, reset = null;
+  if (champ && champ === lf.ms[0].win) {   // lower bracket player won, so both now have one loss
+    reset = column('Grand final reset', 'gr', [[wf.win[0], lf.win[0]]], 31);
+    champ = reset.ms[0].win; second = reset.ms[0].lose;
   }
-  const third = lf.lose[0];
-  const bracket = cols => `<div class="ev-bracket">${cols.map(c => c.html).join('')}</div>`;
-  const prize = (place, money, n) => `<div class="ev-card ev-prize"><span>${place}</span><b>${money}€</b><span class="ev-name">${n ? rkEsc(n) : 'TBD'}</span></div>`;
-
+  const third = lf.ms[0].lose;
+  const prize = (place, money, n) => `<div class="ev-card ev-prize"><span>${place}</span><b>${money}€</b>${n ? evNameBtn(n) : '<span class="ev-name ev-empty">Open spot</span>'}</div>`;
+  // connector lines: "merge" joins two matches into one, "straight" runs on to the next match
+  const bracket = cols => `<div class="ev-bracket">${cols.map((c, i) => {
+    const next = cols[i + 1], out = !next ? '' : next.ms.length === c.ms.length ? 'straight' : 'merge';
+    return `<div class="ev-round ${out}${i ? ' in' : ''}"><h4>${c.title}</h4><div class="ev-cells">${c.ms.map(m => `<div class="ev-cell">${m.html}</div>`).join('')}</div></div>`;
+  }).join('')}</div>`;
+  const info = locked ? '' : '<span class="ev-info" tabindex="0" role="note" aria-label="These spots might change" data-tip="These spots might change">i</span>';
+  const scroll = [...evView.querySelectorAll('.ev-bracket')].map(x => x.scrollLeft);
   evView.innerHTML = `
-    <h2 class="gm-title">Event</h2>
+    <div class="ev-tabs">${[['live', 'Live event'], ['past', 'Past event']].map(([k, l]) => `<button type="button" class="ev-tab${evTab === k ? ' on' : ''}" data-tab="${k}" aria-pressed="${evTab === k}">${l}</button>`).join('')}</div>
+    ${evTab === 'past' ? '<p class="ev-note">No past events yet.</p>' : `
+    <h2 class="gm-title">50€ Cash Cup</h2>
     ${evReady ? '' : '<p class="ev-note">Event results are not available yet.</p>'}
-    <div class="ev-prizes">${prize('1st place', 25, champ)}${prize('2nd place', 15, second)}${prize('3rd place', 10, third)}</div>
-    <h3 class="ev-h">Top 8 from the tierlist</h3>
-    <p class="ev-note">${locked ? 'Locked standings as of 31.12.2026 23:59.' : Date.now() < EV_DEADLINE ? 'Current standings. They lock on 31.12.2026 at 23:59.' : 'Waiting for the organiser to lock the standings.'}</p>
-    <div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => `<div class="ev-card ev-row"><b>${i + 1}.</b>${locked ? evSlot('t', i, top[i], 'TBD') : evNameBtn(top[i])}</div>`).join('')}</div>
+    <h3 class="ev-h">Top 8 from the tierlist ${info}</h3>
+    <p class="ev-note">${locked ? 'Locked standings as of 31.12.2026 23:59.' : 'They lock on 31.12.2026 at 23:59.'}</p>
+    <div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => `<div class="ev-slot ev-card">${locked ? evSlot('t', i, top[i], 'Open spot') : evNameBtn(top[i])}</div>`).join('')}</div>
     ${evAdmin && !locked && Date.now() >= EV_DEADLINE ? '<button class="info-btn" data-act="lock">Lock the current top 8</button>' : ''}
     <h3 class="ev-h">Open qualifier</h3>
     <p class="ev-note">Everyone plays each group opponent in 3 kits and gets 1 point per kit won. The 8 players with the most points across all groups qualify.</p>
     <div class="ev-grid ev-groups">${groups}</div>
     ${tie ? '<p class="ev-note">There is a tie for 8th place. The organiser decides who qualifies.</p>' : ''}
     ${evAdmin && done ? `<p class="ev-note">Qualified (edit to settle a tie):</p><div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => evSlot('q', i, qual[i] || stats[i]?.n, 'TBD')).join('')}</div>${tie && !evData.qualified ? '<button class="info-btn" data-act="qual">Confirm these 8</button>' : ''}` : ''}
-    <h3 class="ev-h">Main tournament</h3>
-    <p class="ev-note">Double elimination. Each match is won by taking 2 of the 3 kits.</p>
-    ${bracket([w1, w2, w3, wf])}
-    <h3 class="ev-h">Losers bracket</h3>
+    <h3 class="ev-h">Upper bracket ${info}</h3>
+    <p class="ev-note">Double elimination. Win 2 of the 3 kits to win a match.</p>
+    ${bracket(reset ? [w1, w2, w3, wf, gf, reset] : [w1, w2, w3, wf, gf])}
+    <h3 class="ev-h ev-split">Lower bracket</h3>
     ${bracket([l1, l2, l3, l4, l5, lf])}
-    <h3 class="ev-h">Grand final</h3>
-    ${bracket(reset ? [gf, reset] : [gf])}
+    <h3 class="ev-h ev-split">Prize money</h3>
+    <div class="ev-prizes">${prize('1st place', 25, champ)}${prize('2nd place', 15, second)}${prize('3rd place', 10, third)}</div>`}
     <datalist id="evNames">${allPlayers.map(p => `<option value="${rkEsc(p.name)}">`).join('')}</datalist>
     <div class="ev-admin">${evAdmin ? '<button class="info-btn" data-act="out">Log out</button>'
       : evLoginOpen ? '<input class="ev-in" id="evUser" placeholder="Email"><input class="ev-in" id="evPass" type="password" placeholder="Password"><button class="info-btn" data-act="login">Log in</button>'
       : '<button class="info-btn" data-act="open">Organiser login</button>'}</div>`;
+  evView.querySelectorAll('.ev-bracket').forEach((x, i) => x.scrollLeft = scroll[i] || 0);
 }
 evView.addEventListener('change', e => {
   const t = e.target, k = t.dataset.k;
@@ -3237,7 +3276,7 @@ function evProfile(name) {
   }).reverse().join('');
   const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '-';
   const listed = allPlayers.some(p => p.name.toLowerCase() === name.toLowerCase());
-  evShow(`<h3>${rkEsc(name)}</h3>
+  evShow(`<h3 class="ev-who">${evHead(name, 48)}<span>${rkEsc(name)}</span></h3>
     <div class="ev-two"><div class="ev-card">Kit winrate<b class="ev-big">${pct(kw, kw + kl)}</b>${kw} won, ${kl} lost</div><div class="ev-card">Round record<b class="ev-big">${rw}-${rl}</b>${pct(rw, rw + rl)} of rounds won</div></div>
     ${Object.keys(EV_KITS).map(k => { const x = kit[k]; return `<div class="ev-line"><span>${k}</span><span>${x ? `${pct(x.w, x.n)} (${x.w}-${x.n - x.w}), rounds ${x.rw}-${x.rl}` : 'Not played'}</span></div>`; }).join('')}
     <h3 class="ev-h">Match history</h3>${history || '<p class="ev-note">No matches yet.</p>'}
@@ -3245,6 +3284,8 @@ function evProfile(name) {
 }
 async function evClick(e) {
   const series = e.target.closest('[data-series]'), player = e.target.closest('[data-player]');
+  const tab = e.target.closest('[data-tab]');
+  if (tab) { evTab = tab.dataset.tab; return evRender(); }
   if (series) return evSeries(series.dataset.series);
   if (player) return evProfile(player.dataset.player);
   const el = e.target.closest('[data-act]'), act = el?.dataset.act;
