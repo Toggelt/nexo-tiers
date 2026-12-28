@@ -1266,6 +1266,10 @@ img[src*="Hardcore_Heart"] { image-rendering: pixelated; }
 .ev-split { border-top: 1px solid #2c2c34; padding-top: 20px; }
 .ev-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1.5px solid #fff; border-radius: 50%; font-size: 11px; cursor: help; vertical-align: middle; }
 .ev-info:hover::after, .ev-info:focus::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: -40px; white-space: nowrap; background: #0b0b0e; border: 1px solid #2c2c34; border-radius: 6px; padding: 6px 9px; font-size: 12px; z-index: 5; }
+.ev-cat { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; font-size: 14px; text-align: center; }
+.ev-cat::before, .ev-cat::after { content: ""; flex: 1; border-top: 2px solid #fff; }
+.ev-slot .ev-info, .ev-row .ev-info { flex: none; width: 15px; height: 15px; font-size: 10px; }
+.ev-slot .ev-info::after { left: auto; right: -4px; }
 </style>
 </head>
 <body>
@@ -3061,7 +3065,7 @@ const EV_KITS = { Sword: 5, UHC: 3, DiaSMP: 3, Mace: 3, CPvP: 3 };   // first to
 const EV_PAIRS = [[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
 const EV_SEEDS = [1,16,8,9,4,13,5,12,2,15,7,10,3,14,6,11];
 const evView = document.getElementById('eventView');
-let evData = {}, evSnap = null, evAdmin = false, evReady = false, evLoginOpen = false, evChain = Promise.resolve(), evPending = 0;
+let evData = {}, evSnap = null, evAdmin = false, evReady = false, evSession = false, evSub = false, evChain = Promise.resolve(), evPending = 0;
 
 function evTopFrom(rows) {
   if (!rows) return getOverallSorted().slice(0, 8).map(p => p.name);
@@ -3078,9 +3082,11 @@ async function evLoad() {
     if (evPending) return;
     evData = row.data || {}; evSnap = row.snapshot; evReady = true;
   } catch (e) { evReady = false; }
-  evAdmin = false;
+  evAdmin = false; evSession = false;
+  if (sb && !evSub) { evSub = true; sb.auth.onAuthStateChange(() => setTimeout(() => { if (currentBoard === 'Event') evLoad(); })); }
   if (sb && evReady) {
     const { data: s } = await sb.auth.getSession();
+    evSession = !!s.session;
     if (s.session) { const { data } = await sb.from('event_admins').select('user_id').eq('user_id', s.session.user.id); evAdmin = !!data?.length; }
   }
   if (currentBoard === 'Event' && !(evView.contains(document.activeElement) && document.activeElement.matches('input,select'))) evRender();
@@ -3111,15 +3117,16 @@ function evTally(d) {
 const evHead = (n, size = 32) => n ? `<img class="ev-head" src="${avatarUrl(n, size)}" width="${size}" height="${size}" alt="" onerror="this.style.visibility='hidden'">` : '<span class="ev-head"></span>';
 const evNameBtn = (n, cls = '') => n ? `<button type="button" class="ev-name ev-link ${cls}" data-player="${rkEsc(n)}">${evHead(n)}<span>${rkEsc(n)}</span></button>` : '<span class="ev-name ev-empty">Open spot</span>';
 let evTab = 'live';
+const EV_INFO = '<span class="ev-info" tabindex="0" role="note" aria-label="This spot might change" data-tip="This spot might change">i</span>';
 // a and b are slots: { n: player name or '', from: where the player comes from }
 function evMatch(key, a, b, stage, no) {
   const d = a.n && b.n ? evData3(key, a.n, b.n) : null, t = evTally(d);
-  const group = key[0] === 'g';
-  const win = !group && Math.max(...t.w) >= 2 ? (t.w[0] > t.w[1] ? a.n : b.n) : '';
+  const group = /^g\d/.test(key);
+  const win = !group && t.n === 3 ? (t.w[0] > t.w[1] ? a.n : b.n) : '';
   if (a.n && b.n) evList.push({ key, a: a.n, b: b.n, stage, d, t });
   const open = a.n && b.n && (d || evAdmin);
   const btn = label => open ? `<button type="button" class="ev-score" data-series="${key}">${label}</button>` : '';
-  const row = (p, i) => `<div class="ev-slot${win && win === p.n ? ' ev-won' : ''}">${p.n ? evNameBtn(p.n) : `<span class="ev-name ev-empty">${p.from}</span>`}<b>${t.n ? t.w[i] : ''}</b></div>`;
+  const row = (p, i) => `<div class="ev-slot${win && win === p.n ? ' ev-won' : ''}">${p.n ? evNameBtn(p.n) : `<span class="ev-name ev-empty">${p.from}</span>`}${p.temp && p.n ? EV_INFO : ''}<b>${t.n ? t.w[i] : ''}</b></div>`;
   const html = group
     ? `<div class="ev-box2">${[a, b].map(row).join('')}${btn(t.n ? 'View match' : evAdmin ? 'Enter result' : 'View picks')}</div>`
     : `<div class="ev-bm"><div class="ev-mhead"><span>Match ${no}</span>${btn(t.n ? 'Details' : evAdmin ? 'Enter' : 'Picks')}</div><div class="ev-box2">${[a, b].map(row).join('')}</div></div>`;
@@ -3145,7 +3152,7 @@ function evRender() {
       return m.html;
     }).join('');
     stats.push(...st.filter(s => s.n));
-    return `<div class="ev-card"><h3>Group ${g}</h3>${st.map((s, i) => `<div class="ev-row">${evSlot('g', gi * 4 + i, s.n, 'Open spot')}<b>${s.pts} pts</b></div>`).join('')}<div class="ev-matches">${matches}</div></div>`;
+    return `<div class="ev-card"><h3>Group ${g}</h3>${st.map((s, i) => `<div class="ev-row">${evSlot('g', gi * 4 + i, s.n, 'Open spot')}<b>${s.pts} pts</b></div>`).join('')}${evAdmin ? `<div class="ev-matches">${matches}</div>` : ''}</div>`;
   }).join('');
   const cmp = (a, b) => b.pts - a.pts || b.diff - a.diff || b.rounds - a.rounds;
   stats.sort(cmp);
@@ -3153,7 +3160,7 @@ function evRender() {
   const tie = done && stats[8] && cmp(stats[7], stats[8]) === 0;
   const qual = evData.qualified || (done && !tie ? stats.slice(0, 8).map(s => s.n) : []);
 
-  const field = EV_SEEDS.map(v => v <= 8 ? { n: top[v - 1] || '', from: `Tierlist #${v}` } : { n: qual[v - 9] || '', from: `Qualifier #${v - 8}` });
+  const field = EV_SEEDS.map(v => v <= 8 ? { n: top[v - 1] || '', from: `Tierlist #${v}`, temp: !locked } : { n: qual[v - 9] || '', from: `Qualifier #${v - 8}` });
   const column = (title, id, pairs, first) => {
     const ms = pairs.map(([a, b], i) => evMatch(`${id}-${i}`, a, b, title, first + i));
     return { title, ms, win: ms.map(m => ({ n: m.win, from: `Winner of match ${m.no}` })), lose: ms.map(m => ({ n: m.lose, from: `Loser of match ${m.no}` })) };
@@ -3172,39 +3179,36 @@ function evRender() {
     champ = reset.ms[0].win; second = reset.ms[0].lose;
   }
   const third = lf.ms[0].lose;
-  const prize = (place, money, n) => `<div class="ev-card ev-prize"><span>${place}</span><b>${money}€</b>${n ? evNameBtn(n) : '<span class="ev-name ev-empty">Open spot</span>'}</div>`;
+  const prize = (place, money, n) => `<div class="ev-card ev-prize"><span>${place}</span><b>${money}€</b>${n ? evNameBtn(n) : ''}</div>`;
   // connector lines: "merge" joins two matches into one, "straight" runs on to the next match
   const bracket = cols => `<div class="ev-bracket">${cols.map((c, i) => {
     const next = cols[i + 1], out = !next ? '' : next.ms.length === c.ms.length ? 'straight' : 'merge';
     return `<div class="ev-round ${out}${i ? ' in' : ''}"><h4>${c.title}</h4><div class="ev-cells">${c.ms.map(m => `<div class="ev-cell">${m.html}</div>`).join('')}</div></div>`;
   }).join('')}</div>`;
-  const info = locked ? '' : '<span class="ev-info" tabindex="0" role="note" aria-label="These spots might change" data-tip="These spots might change">i</span>';
   const scroll = [...evView.querySelectorAll('.ev-bracket')].map(x => x.scrollLeft);
   evView.innerHTML = `
-    <div class="ev-tabs">${[['live', 'Live event'], ['past', 'Past event']].map(([k, l]) => `<button type="button" class="ev-tab${evTab === k ? ' on' : ''}" data-tab="${k}" aria-pressed="${evTab === k}">${l}</button>`).join('')}</div>
+    <div class="ev-tabs">${[['live', 'Live event'], ['past', 'Past events']].map(([k, l]) => `<button type="button" class="ev-tab${evTab === k ? ' on' : ''}" data-tab="${k}" aria-pressed="${evTab === k}">${l}</button>`).join('')}</div>
     ${evTab === 'past' ? '<p class="ev-note">No past events yet.</p>' : `
     <h2 class="gm-title">50€ Cash Cup</h2>
     ${evReady ? '' : '<p class="ev-note">Event results are not available yet.</p>'}
-    <h3 class="ev-h">Top 8 from the tierlist ${info}</h3>
+    <h3 class="ev-h">Top 8 from the tierlist</h3>
     <p class="ev-note">${locked ? 'Locked standings as of 31.12.2026 23:59.' : 'They lock on 31.12.2026 at 23:59.'}</p>
-    <div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => `<div class="ev-slot ev-card">${locked ? evSlot('t', i, top[i], 'Open spot') : evNameBtn(top[i])}</div>`).join('')}</div>
+    <div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => `<div class="ev-slot ev-card">${locked ? evSlot('t', i, top[i], 'Open spot') : evNameBtn(top[i]) + (top[i] ? EV_INFO : '')}</div>`).join('')}</div>
     ${evAdmin && !locked && Date.now() >= EV_DEADLINE ? '<button class="info-btn" data-act="lock">Lock the current top 8</button>' : ''}
     <h3 class="ev-h">Open qualifier</h3>
     <p class="ev-note">Everyone plays each group opponent in 3 kits and gets 1 point per kit won. The 8 players with the most points across all groups qualify.</p>
     <div class="ev-grid ev-groups">${groups}</div>
     ${tie ? '<p class="ev-note">There is a tie for 8th place. The organiser decides who qualifies.</p>' : ''}
     ${evAdmin && done ? `<p class="ev-note">Qualified (edit to settle a tie):</p><div class="ev-grid">${[0,1,2,3,4,5,6,7].map(i => evSlot('q', i, qual[i] || stats[i]?.n, 'TBD')).join('')}</div>${tie && !evData.qualified ? '<button class="info-btn" data-act="qual">Confirm these 8</button>' : ''}` : ''}
-    <h3 class="ev-h">Upper bracket ${info}</h3>
-    <p class="ev-note">Double elimination. Win 2 of the 3 kits to win a match.</p>
+    <h3 class="ev-h">Upper bracket</h3>
+    <p class="ev-note">Double elimination. All 3 kits are played and the player who wins more kits wins the match.</p>
     ${bracket(reset ? [w1, w2, w3, wf, gf, reset] : [w1, w2, w3, wf, gf])}
     <h3 class="ev-h ev-split">Lower bracket</h3>
     ${bracket([l1, l2, l3, l4, l5, lf])}
     <h3 class="ev-h ev-split">Prize money</h3>
     <div class="ev-prizes">${prize('1st place', 25, champ)}${prize('2nd place', 15, second)}${prize('3rd place', 10, third)}</div>`}
     <datalist id="evNames">${allPlayers.map(p => `<option value="${rkEsc(p.name)}">`).join('')}</datalist>
-    <div class="ev-admin">${evAdmin ? '<button class="info-btn" data-act="out">Log out</button>'
-      : evLoginOpen ? '<input class="ev-in" id="evUser" placeholder="Email"><input class="ev-in" id="evPass" type="password" placeholder="Password"><button class="info-btn" data-act="login">Log in</button>'
-      : '<button class="info-btn" data-act="open">Organiser login</button>'}</div>`;
+    <div class="ev-admin"><button class="info-btn" data-act="${evSession ? 'out' : 'open'}">${evSession ? 'Log out' : 'Log in'}</button></div>`;
   evView.querySelectorAll('.ev-bracket').forEach((x, i) => x.scrollLeft = scroll[i] || 0);
 }
 evView.addEventListener('change', e => {
@@ -3238,7 +3242,7 @@ function evSeries(key) {
   const rows = kits.map((k, i) => `<div class="ev-match"><span>${evAdmin ? num(i, 0) : `<b>${d.s?.[i]?.[0] ?? ''}</b>`}</span><span class="ev-kit">${k || 'Kit ' + (i + 1)}${k ? ` (ft${EV_KITS[k]})` : ''}<small>${i < 2 ? who[i] + '’s pick' : 'Leftover'}</small></span><span>${evAdmin ? num(i, 1) : `<b>${d.s?.[i]?.[1] ?? ''}</b>`}</span></div>`).join('');
   evShow(`<h3>${who[0]} vs ${who[1]}</h3><p class="ev-note">${m.stage}</p>
     <div class="ev-two">${[0, 1].map(i => { const p = i ? 'pb' : 'pa', b = i ? 'bb' : 'ba'; return `<div><b>${who[i]}</b>${evAdmin ? sel(p, 'Picks') + sel(b, 'Bans') : `<p>Picked ${d[p] || '?'}<br>Banned ${d[b] || '?'}</p>`}</div>`; }).join('')}</div>
-    ${rows}${evAdmin ? '<p class="ev-note" id="evErr">Set picks and bans, then enter rounds. Unplayed kits stay empty.</p><button type="button" class="info-btn" data-act="save">Save match</button>' : ''}`);
+    ${rows}${evAdmin ? '<p class="ev-note" id="evErr">Set picks and bans, then enter rounds. The match is decided once all 3 kits have a score.</p><button type="button" class="info-btn" data-act="save">Save match</button>' : ''}`);
 }
 function evRead() {
   const v = id => document.getElementById('ev_' + id).value;
@@ -3255,14 +3259,14 @@ function evStore() {
     if (!x.every(n => Number.isInteger(n) && n >= 0) || Math.max(...x) !== ft || x[0] === x[1]) return fail(`${kits[i]} is first to ${ft}: the winner needs exactly ${ft}, the loser fewer.`);
   }
   (evData.series ||= {})[evOpen.key] = d;
-  if (evOpen.key[0] === 'g') delete evData.qualified;
+  if (/^g\d/.test(evOpen.key)) delete evData.qualified;
   evClose(); evSave();
 }
 function evProfile(name) {
   evOpen = null;
   const mine = evList.filter(m => m.d && (m.a === name || m.b === name));
   const kit = {}; let kw = 0, kl = 0, rw = 0, rl = 0;
-  const history = mine.map(m => {
+  const card = m => {
     const i = m.a === name ? 0 : 1, kits = evKits(m.d);
     const lines = m.d.s.map((x, n) => {
       if (!x) return '';
@@ -3273,13 +3277,17 @@ function evProfile(name) {
     }).join('');
     const d = m.d, [p, b] = i ? [d.pb, d.bb] : [d.pa, d.ba], [op, ob] = i ? [d.pa, d.ba] : [d.pb, d.bb], opp = rkEsc(i ? m.a : m.b);
     return `<div class="ev-card"><button type="button" class="ev-line ev-link" data-series="${m.key}"><b>vs ${opp}</b><b>${m.t.w[i]}-${m.t.w[1 - i]}</b></button><p class="ev-note">${m.stage}. Picked ${p || '?'}, banned ${b || '?'}. ${opp} picked ${op || '?'}, banned ${ob || '?'}.</p>${lines}</div>`;
-  }).reverse().join('');
+  };
+  const history = [['Qualifier matches', /^g\d/], ['Upper bracket matches', /^(w|gf|gr)/], ['Lower bracket matches', /^l/]].map(([title, re]) => {
+    const cards = mine.filter(m => re.test(m.key)).map(card);
+    return `<h4 class="ev-cat">${title}</h4>${cards.join('') || '<p class="ev-note">No matches yet.</p>'}`;
+  }).join('');
   const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '-';
   const listed = allPlayers.some(p => p.name.toLowerCase() === name.toLowerCase());
   evShow(`<h3 class="ev-who">${evHead(name, 48)}<span>${rkEsc(name)}</span></h3>
     <div class="ev-two"><div class="ev-card">Kit winrate<b class="ev-big">${pct(kw, kw + kl)}</b>${kw} won, ${kl} lost</div><div class="ev-card">Round record<b class="ev-big">${rw}-${rl}</b>${pct(rw, rw + rl)} of rounds won</div></div>
     ${Object.keys(EV_KITS).map(k => { const x = kit[k]; return `<div class="ev-line"><span>${k}</span><span>${x ? `${pct(x.w, x.n)} (${x.w}-${x.n - x.w}), rounds ${x.rw}-${x.rl}` : 'Not played'}</span></div>`; }).join('')}
-    <h3 class="ev-h">Match history</h3>${history || '<p class="ev-note">No matches yet.</p>'}
+    ${history}
     ${listed ? `<button type="button" class="info-btn" data-act="tier" data-name="${rkEsc(name)}">View tierlist profile</button>` : ''}`);
 }
 async function evClick(e) {
@@ -3292,16 +3300,10 @@ async function evClick(e) {
   if (e.target === evModal || act === 'close') return evClose();
   if (act === 'save') return evStore();
   if (act === 'tier') { evClose(); return openFromList(allPlayers.find(p => p.name.toLowerCase() === el.dataset.name.toLowerCase())); }
-  if (act === 'open') { if (!sb) return accToast('Login is unavailable right now.'); evLoginOpen = true; evRender(); }
+  if (act === 'open') return sb ? accViewLogin() : accToast('Login is unavailable right now.');
   if (act === 'lock') { evData.top8 = evTopFrom(null); evSave(); }
   if (act === 'qual') { evData.qualified = [...evView.querySelectorAll('[data-k^="q-"]')].map(x => x.value); evSave(); }
-  if (act === 'out') { await sb.auth.signOut(); evAdmin = false; evRender(); }
-  if (act === 'login') {
-    const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('evUser').value.trim(), password: document.getElementById('evPass').value });
-    if (error) return accToast('Wrong email or password.');
-    document.activeElement.blur(); await evLoad();
-    if (!evAdmin) accToast('This account is not an organiser.');
-  }
+  if (act === 'out') { await sb.auth.signOut(); await evLoad(); }
 }
 evView.addEventListener('click', evClick);
 evModal.addEventListener('click', evClick);
